@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babana Travel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#17243a}
+header{background:#073b70;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{max-width:600px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+h2{color:#073b70;font-size:20px}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd4df;border-radius:8px;font-size:15px;background:white}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:#f3a712;color:#102c4a;font-weight:bold;font-size:16px;margin-top:18px}
+.note{font-size:12px;color:#68778a}
+footer{text-align:center;padding:20px;color:#667}
+</style>
+</head>
+<body>
+<header>
+<h1>🚌 BABANA TRAVEL</h1>
+<p>Voyagez autrement, voyagez en confiance.</p>
+</header>
+<main>
+<div class="card">
+<h2>🔎 Trouver un voyage</h2>
+<label>Ville de départ</label>
+<input id="depart" placeholder="Ex : Yaoundé">
+<label>Ville d'arrivée</label>
+<input id="arrivee" placeholder="Ex : Ebolowa">
+<label>Date du voyage</label>
+<input id="date" type="date">
+<label>Nombre de passagers</label>
+<select id="places">
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+</select>
+<button onclick="rechercher()">Rechercher un transport</button>
+<p id="resultat" class="note"></p>
+</div>
+
+<div class="card">
+<h2>🚘 Proposer un voyage</h2>
+<label>Nom du conducteur</label>
+<input id="conducteur" placeholder="Nom complet">
+<label>Trajet proposé</label>
+<input id="trajet" placeholder="Ex : Yaoundé - Ebolowa">
+<label>Nombre de places disponibles</label>
+<input id="capacite" type="number" min="1" max="20" placeholder="Ex : 3">
+<label>Point de rendez-vous</label>
+<input id="rendezvous" placeholder="Lieu de rencontre">
+<label>Prix par passager (FCFA)</label>
+<input id="prix" type="number" placeholder="Prix">
+<button onclick="proposer()">Proposer mon trajet</button>
+<p id="confirmation" class="note"></p>
+</div>
+
+<div class="card">
+<h2>🛡️ Nos engagements</h2>
+<p>✔ Identification des utilisateurs</p>
+<p>✔ Vérification des documents des transporteurs</p>
+<p>✔ Avis et évaluations des voyageurs</p>
+<p>✔ Billets électroniques avec QR code</p>
+<p>✔ Paiements Orange Money et MTN MoMo prévus</p>
+<p>✔ Suivi des déplacements prévu</p>
+</div>
+</main>
+<footer>© 2026 BABANA TRAVEL<br>Votre voyage, notre engagement.</footer>
+<script>
+function rechercher(){
+let d=document.getElementById('depart').value;
+let a=document.getElementById('arrivee').value;
+if(!d||!a){alert("Indique le départ et l'arrivée.");return;}
+document.getElementById('resultat').innerText=
+"Recherche demandée : "+d+" → "+a+". Les trajets seront disponibles après connexion à la base de données.";
+}
+function proposer(){
+let n=document.getElementById('conducteur').value;
+let t=document.getElementById('trajet').value;
+if(!n||!t){alert("Complète le nom et le trajet.");return;}
+document.getElementById('confirmation').innerText=
+"Merci "+n+". Ton trajet "+t+" est prêt à être enregistré après connexion à la base de données.";
+}
+</script>
+</body>
+</html>
