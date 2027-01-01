@@ -29,6 +29,27 @@ footer{text-align:center;padding:20px;color:#667}
 <header>
 <h1>🚌 BABANA TRAVEL</h1>
 <p>Voyagez autrement, voyagez en confiance.</p>
+  <button onclick="document.getElementById('inscription').style.display='block'">
+Créer un compte / Sign Up
+</button>
+
+<div id="inscription" style="display:none;background:white;padding:20px;">
+  <h2>Créer mon compte</h2>
+
+  <label>Nom complet</label>
+  <input id="fullname" type="text" placeholder="Votre nom complet">
+
+  <label>Numéro de téléphone</label>
+  <input id="phone" type="tel" placeholder="Votre numéro">
+
+  <label>Mot de passe</label>
+  <input id="password" type="password" placeholder="Mot de passe">
+  <button type="button" onclick="inscrire()">
+S'inscrire
+</button>
+
+<p id="signupMessage"></p>
+</div>
 </header>
 
 <main>
