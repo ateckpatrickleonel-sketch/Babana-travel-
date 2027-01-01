@@ -210,6 +210,49 @@ div.append(title,details);
 resultat.appendChild(div);
 });
 }
+ async function inscrire() {
+  const fullname = document.getElementById("fullname").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("signupMessage");
+
+  if (!fullname || !phone || !password) {
+    message.innerText = "Veuillez remplir tous les champs.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.innerText = "Mot de passe : 6 caractères minimum.";
+    return;
+  }
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone.replace(/[\s-]/g, ""))) {
+    message.innerText = "Utilisez le format +237XXXXXXXXX.";
+    return;
+  }
+
+  message.innerText = "Inscription en cours...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    phone: phone.replace(/[\s-]/g, ""),
+    password: password,
+    options: {
+      data: {
+        full_name: fullname,
+        phone: phone.replace(/[\s-]/g, "")
+      }
+    }
+  });
+
+  if (error) {
+    message.innerText = "Erreur : " + error.message;
+    return;
+  }
+
+  message.innerText = data.session
+    ? "Compte créé avec succès !"
+    : "Inscription enregistrée. Vérifiez votre SMS.";
+        } 
 </script>
 
 </body>
